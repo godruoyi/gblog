@@ -1,6 +1,4 @@
 ---
-import NetworkExtras from './NetworkExtras.astro';
-
 import BrandLogo from '@components/ui/logos/BrandLogo.astro'
 import { FooterLinks, SITE } from '@/config'
 
@@ -22,7 +20,6 @@ const footerNavigationLinks = [
 ]
 ---
 
-<NetworkExtras />
 <footer class="w-full bg-neutral-300 dark:bg-neutral-900 border-t border-neutral-400/30 dark:border-neutral-700/50" itemscope itemtype="https://schema.org/WPFooter">
     <div class="mx-auto w-full max-w-[85rem] px-4 py-12 sm:px-6 lg:px-16 lg:pt-16 2xl:max-w-screen-2xl">
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-8 md:grid-cols-4 lg:grid-cols-5">
