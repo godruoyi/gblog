@@ -1,6 +1,5 @@
 ---
 import '../styles/network-theme.css';
-import NetworkExtras from '../components/NetworkExtras.astro';
 import BaseHead from '@components/BaseHead.astro'
 import Footer from '@components/Footer.astro'
 import Header from '@components/Header.astro'
@@ -69,7 +68,6 @@ const normalizeTitle = !title ? SITE.title : `${title} | ${SITE.title}`
             <slot />
         </main>
         <Footer />
-      <NetworkExtras />
       <style is:global>
         /* Google Funding Choices renders the consent dialog skeleton (icons,
            empty buttons) seconds before its text arrives; keep it invisible
