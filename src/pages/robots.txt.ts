@@ -22,6 +22,7 @@ Allow: /
 
 Sitemap: ${new URL('sitemap-index.xml', import.meta.env.SITE).href}
 Sitemap: ${new URL('sitemap-blog.xml', import.meta.env.SITE).href}
+`
 
 export const GET: APIRoute = () => {
     return new Response(robotsTxt, {
