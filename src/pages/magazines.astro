@@ -110,7 +110,7 @@ const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'Jul
 
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" id="magazineGrid">
             {folders.map((mag, idx) => (
-                <a href={`/magazines/${mag.slug}`} data-year={mag.year}
+                <a href={`/magazines/${mag.slug}/`} data-year={mag.year}
                    class="mag-card group block bg-white dark:bg-neutral-900 rounded-xl shadow-md hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 overflow-hidden border border-neutral-200 dark:border-neutral-700 hover:border-orange-300 dark:hover:border-orange-600">
                     <div class="h-40 bg-gradient-to-br from-orange-500 via-orange-600 to-amber-700 flex flex-col items-center justify-center relative px-4">
                         {idx === 0 && (
