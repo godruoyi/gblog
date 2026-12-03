@@ -5,9 +5,16 @@
   "assets": {
     "directory": "./dist",
     "binding": "STATIC",
-    // Run the worker for every request: host redirects (/posts, www) must
-    // fire even for paths that exist as static assets.
-    "run_worker_first": true
+    // Run the worker only where it has work to do. Everything else (HTML
+    // pages, JS, CSS, images) is served straight from the assets binding,
+    // which is free and does not count toward the 100k/day invocation cap.
+    //   /blog/*       post pages live in KV, plus removed-slug 308/410
+    //   /posts*       old Posts section redirects into /blog
+    //   /api/search   blog search API
+    // The www -> apex redirect is a Cloudflare Redirect Rule (zone level),
+    // because a path pattern cannot match on hostname. Paths with no static
+    // asset (404s) still reach the worker.
+    "run_worker_first": ["/blog/*", "/posts", "/posts/*", "/api/search"]
   },
   "kv_namespaces": [
     {
